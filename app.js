@@ -97,7 +97,7 @@ app.use(function (err, req, res, next) {
 app.use(cors({
   origin: [
     'http://localhost:4200',
-    'https://vercel.app'
+    'https://project-part-2-to4s.vercel.app'
   ],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   credentials: true,
