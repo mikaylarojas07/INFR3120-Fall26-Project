@@ -42,6 +42,6 @@ Citation #6:
 Stack Overflow code for prompting a confirm box when deleting: 
 https://stackoverflow.com/questions/9139075/how-to-show-a-confirm-message-before-delete
 
-onclick="return confirm('Are you sure you want to mark this item as Found? This will remove the item from the database.')">
+onclick="return confirm('Are you sure this item was found?')">
 <i class="fas fa-check"></i> Found</a>
 
