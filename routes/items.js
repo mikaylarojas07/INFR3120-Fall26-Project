@@ -11,7 +11,7 @@ function requireAuth(req, res, next) {
     next();
 }
 
-// 1. GET all lost items from MongoDB and send them as JSON to Angular
+// GET all lost items from MongoDB and send them as JSON to Angular
 router.get('/', async (req, res, next) => {
     try {
         const Itemlist = await Item.find();
@@ -22,7 +22,7 @@ router.get('/', async (req, res, next) => {
     }
 });
 
-// 2. POST create a new lost item in MongoDB (Protected)
+// POST create a new lost item in MongoDB (Protected)
 router.post('/create', requireAuth, async (req, res, next) => {
     try {
         const newItem = await Item.create({
@@ -41,7 +41,7 @@ router.post('/create', requireAuth, async (req, res, next) => {
     }
 });
 
-// 3. DELETE an item when the "Found" button is clicked (Protected)
+// DELETE an item when the "Found" button is clicked (Protected)
 router.delete('/delete/:id', requireAuth, async (req, res, next) => {
     try {
         let id = req.params.id;
@@ -53,7 +53,7 @@ router.delete('/delete/:id', requireAuth, async (req, res, next) => {
     }
 });
 
-// 4. GET a single item by ID so Angular can pre-fill the Edit form (Protected)
+// GET a single item by ID so Angular can pre-fill the Edit form (Protected)
 router.get('/edit/:id', requireAuth, async (req, res) => {
     try {
         const item = await Item.findById(req.params.id);
@@ -64,7 +64,7 @@ router.get('/edit/:id', requireAuth, async (req, res) => {
     }
 });
 
-// 5. PUT update an existing item in MongoDB (Protected)
+// PUT update an existing item in MongoDB (Protected)
 router.put('/edit/:id', requireAuth, async (req, res) => {
     try {
         const updatedItem = await Item.findByIdAndUpdate(
